@@ -1,0 +1,10 @@
+{
+ "id":"hello",
+ "name":"範例模組",
+ "type":"js",
+ "entry":"index.js",
+ "version":"1.0.0",
+ "author":"阿羅",
+ "description":"驗證 A 型模組介面：功能區按鈕、文件插入、儲存、側車 API 可見",
+ "permissions": ["讀取文件內容","插入內容","模組專屬儲存空間"]
+}

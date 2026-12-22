@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=InkWord
+Name[zh_TW]=InkWord — 阿羅印記
+GenericName=Word Processor
+GenericName[zh_TW]=文書處理器
+Comment=離線原生的中文文書處理器
+Exec=inkword %U
+Icon=io.github.aro.inkword
+Terminal=false
+Categories=Office;WordProcessor;
+StartupWMClass=InkWord
+MimeType=text/html;text/plain;text/markdown;
+Keywords=word;editor;math;ink;

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<script>
+window.__bootErrors=[];
+window.addEventListener("error",function(e){
+window.__bootErrors.push({msg:e.message||String(e.error||"error"),
+src:e.filename||"",line:e.lineno||0,col:e.colno||0});
+},true);
+window.addEventListener("unhandledrejection",function(e){
+var r=e.reason;window.__bootErrors.push({msg:"Promise: "+((r&&r.message)||r),
+src:"",line:0,col:0});});
+</script>
+<meta charset="UTF-8">
+<title>InkWord — 阿羅印記</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="root"></div>
+<script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push(((e.filename||"").split("/").pop())+":"+e.lineno+":"+e.colno+" "+e.message);});</script>
+<script src="app.js"></script>
+<script src="fx-math.js"></script>
+<script src="fx-calc.js"></script>
+<script src="fx-import.js"></script>
+<script src="fx-i18n.js"></script>
+<script src="fx-plus.js"></script>
+<script src="fx-fix.js"></script>
+<script src="fx-reset.js"></script>
+<script src="fx-ia.js"></script>
+<script src="fx-conv.js"></script>
+<script src="fx-test.js"></script>
+<script src="fx-ship.js"></script>
+<script src="fx-boot.js"></script>
+</body>
+</html>

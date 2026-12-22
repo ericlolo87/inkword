@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.aro.inkword</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>InkWord</name>
+  <name xml:lang="zh-Hant">InkWord — 阿羅印記</name>
+  <summary>離線原生的中文文書處理器</summary>
+  <summary xml:lang="en">Offline native word processor for Chinese writing</summary>
+  <developer_name>阿羅 Aro</developer_name>
+  <launchable type="desktop-id">io.github.aro.inkword.desktop</launchable>
+  <description>
+    <p>InkWord 在你自己的電腦上執行，不連線、不訂閱、不追蹤。原生視窗與原生檔案對話框，Ctrl+S 直接存回你的檔案。</p>
+    <p>整段劃重點、文字加框、18 色重點盤；表格一鍵轉圖表並可加總平均；數學照書寫排版，含分數、根號與直式四則。</p>
+    <p>內建單位與貨幣換算、贅字校對、朗讀校對、復原歷史、多文件分頁、深色與 4:3 精簡模式，並支援外掛模組。</p>
+  </description>
+  <url type="homepage">https://github.com/yourname/inkword</url>
+  <url type="bugtracker">https://github.com/yourname/inkword/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-22"/>
+  </releases>
+  <provides><binary>inkword</binary></provides>
+</component>
