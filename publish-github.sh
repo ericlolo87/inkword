@@ -24,7 +24,7 @@ if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
   echo "  已推 tag，Actions 會自動建 deb/AppImage 並附到 Release"
 else
   echo "  請手動執行："
-  echo "    git remote add origin https://github.com/<你的帳號>/inkword.git"
+  echo "    git remote add origin https://github.com/ericlolo87/inkword.git"
   echo "    git push -u origin main"
   echo "    git push origin v$VER"
 fi

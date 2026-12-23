@@ -12,5 +12,12 @@
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"
-  }
+  },
+  "license": "MIT",
+  "author": "阿羅 Aro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ericlolo87/inkword.git"
+  },
+  "homepage": "https://github.com/ericlolo87/inkword"
 }

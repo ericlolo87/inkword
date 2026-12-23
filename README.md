@@ -17,9 +17,13 @@
 
 ## 安裝
 
-    sudo apt install ./inkword_1.0.0_amd64.deb
+    sudo apt install ./InkWord_1.0.0_amd64.deb
     chmod +x InkWord_1.0.0_amd64.AppImage
     ./InkWord_1.0.0_amd64.AppImage
+
+## Windows
+
+下載 Release 的 InkWord_1.0.0_x64-setup.exe，雙擊安裝（WebView2 會自動補）。
 
 ## 建置
 
