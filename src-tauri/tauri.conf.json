@@ -37,9 +37,9 @@
       "icons/128x128@2x.png",
       "icons/icon.png"
     ],
-    "category": "Office",
-    "shortDescription": "InkWord 文書編輯器",
-    "longDescription": "InkWord — 原生桌面文書編輯器，支援 JS 與原生側車雙模組架構。阿羅印記。",
+    "category": "Productivity",
+    "shortDescription": "離線原生的中文文書處理器",
+    "longDescription": "InkWord 在你自己的電腦上執行，不連線、不訂閱、不追蹤。原生視窗與檔案對話框，支援整段劃重點、文字加框、表格轉圖表、數學直式四則、單位與貨幣換算、贅字校對與朗讀校對，並可安裝 JS 外掛與原生側車模組。",
     "linux": {
       "deb": {
         "depends": [
@@ -62,6 +62,8 @@
         ],
         "displayLanguageSelector": true
       }
-    }
+    },
+    "license": "MIT",
+    "copyright": "© 2026 阿羅 Aro"
   }
 }
