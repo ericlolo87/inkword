@@ -14,6 +14,20 @@
     <p>整段劃重點、文字加框、18 色重點盤；表格一鍵轉圖表並可加總平均；數學照書寫排版，含分數、根號與直式四則。</p>
     <p>內建單位與貨幣換算、贅字校對、朗讀校對、復原歷史、多文件分頁、深色與 4:3 精簡模式，並支援外掛模組。</p>
   </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>編輯畫面：整段劃重點與功能區</caption>
+      <image>https://github.com/ericlolo87/inkword/raw/main/packaging/shot-1.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>數學分頁：直式四則照書寫排版</caption>
+      <image>https://github.com/ericlolo87/inkword/raw/main/packaging/shot-2.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>計算分頁：單位與貨幣換算、校對警示</caption>
+      <image>https://github.com/ericlolo87/inkword/raw/main/packaging/shot-3.png</image>
+    </screenshot>
+  </screenshots>
   <url type="homepage">https://github.com/ericlolo87/inkword</url>
   <url type="bugtracker">https://github.com/ericlolo87/inkword/issues</url>
   <content_rating type="oars-1.1"/>
