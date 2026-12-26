@@ -34,5 +34,8 @@
   <releases>
     <release version="1.0.0" date="2026-12-22"/>
   </releases>
-  <provides><binary>inkword</binary></provides>
+  <provides>
+    <binary>inkword</binary>
+    <mediatype>application/x-inkword</mediatype>
+  </provides>
 </component>

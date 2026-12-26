@@ -1,0 +1,138 @@
+InkWord 自動測試報告　2026/12/26 上午1:47:37
+
+== 語法與結構 ==
+1. [PASS] src/app.js 語法正確
+   實際：parsed
+2. [PASS] src/fx-autotest.js 語法正確
+   實際：parsed
+3. [PASS] src/fx-boot.js 語法正確
+   實際：parsed
+4. [PASS] src/fx-calc.js 語法正確
+   實際：parsed
+5. [PASS] src/fx-conv.js 語法正確
+   實際：parsed
+6. [PASS] src/fx-diff.js 語法正確
+   實際：parsed
+7. [PASS] src/fx-docx.js 語法正確
+   實際：parsed
+8. [PASS] src/fx-face.js 語法正確
+   實際：parsed
+9. [PASS] src/fx-file.js 語法正確
+   實際：parsed
+10. [PASS] src/fx-fix.js 語法正確
+   實際：parsed
+11. [PASS] src/fx-fix2.js 語法正確
+   實際：parsed
+12. [PASS] src/fx-fix3.js 語法正確
+   實際：parsed
+13. [PASS] src/fx-fix4.js 語法正確
+   實際：parsed
+14. [PASS] src/fx-fix5.js 語法正確
+   實際：parsed
+15. [PASS] src/fx-i18n.js 語法正確
+   實際：parsed
+16. [PASS] src/fx-ia.js 語法正確
+   實際：parsed
+17. [PASS] src/fx-import.js 語法正確
+   實際：parsed
+18. [PASS] src/fx-ink.js 語法正確
+   實際：parsed
+19. [PASS] src/fx-lock.js 語法正確
+   實際：parsed
+20. [PASS] src/fx-math.js 語法正確
+   實際：parsed
+21. [PASS] src/fx-piper.js 語法正確
+   實際：parsed
+22. [PASS] src/fx-plus.js 語法正確
+   實際：parsed
+23. [PASS] src/fx-regex.js 語法正確
+   實際：parsed
+24. [PASS] src/fx-reset.js 語法正確
+   實際：parsed
+25. [PASS] src/fx-ship.js 語法正確
+   實際：parsed
+26. [PASS] src/fx-solve.js 語法正確
+   實際：parsed
+27. [PASS] src/fx-spell.js 語法正確
+   實際：parsed
+28. [PASS] src/fx-sys.js 語法正確
+   實際：parsed
+29. [PASS] src/fx-tableops.js 語法正確
+   實際：parsed
+30. [PASS] src/fx-test.js 語法正確
+   實際：parsed
+31. [PASS] src/fx-thumbs.js 語法正確
+   實際：parsed
+32. [PASS] src/fx-track.js 語法正確
+   實際：parsed
+33. [PASS] src/fx-ui-fix.js 語法正確
+   實際：parsed
+34. [PASS] index.html 腳本都存在
+   實際：33 支
+35. [PASS] IIFE 收尾正確
+   實際：全部以 })(); 收尾
+36. [PASS] 載入順序正確
+   實際：track<sys, thumbs<fix5
+== 設定與原生層 ==
+37. [PASS] tauri.conf 設定正確
+   實際：io.github.aro.inkword / Productivity / inkword
+38. [PASS] CSP 允許 blob 與 data
+   實際："default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'uns
+39. [PASS] 原生命令齊全且註冊
+   實際：13/13
+40. [PASS] 三處版本一致
+   實際：1.0.0 / 1.0.0 / 1.0.0
+== 樣式與資產 ==
+41. [PASS] CSS 關鍵規則
+   實際：8/8
+42. [PASS] 上架檔案齊全無佔位
+   實際：齊全
+43. [PASS] metainfo 三張截圖
+   實際：4 張
+44. [PASS] 圖示為真實圖像
+   實際：33652 bytes
+45. [PASS] CI 建置雙平台
+   實際：linux+windows+release
+== 數學渲染 ==
+46. [PASS] 直式乘法 24×13 部分積
+   實際：24 | 13 | 72 | 240 | 312 | 312
+47. [PASS] 直式除法 156÷12 整除
+   實際：商 13　整除
+48. [PASS] 直式除法 157÷12 餘 1
+   實際：商 13　餘 1
+49. [PASS] 直式除法 1÷8 小數 3 位
+   實際：商 0.125（小數 3 位）
+50. [PASS] SVG 有明確 em 寬高
+   實際：1.364em x 5.146em
+== 解方程式 ==
+51. [PASS] 2x+5=13 → 4
+   實際：4
+52. [PASS] -x+5=3 → 2
+   實際：2
+53. [PASS] x^2-5x+6=0 → 2,3
+   實際：2,3
+54. [PASS] x^2+1=0 無實根
+   實際：無實數解
+== INK 容器與加密 ==
+55. [PASS] .inkw 打包解回
+   實際：INK1:doc:1:H4s len=87
+56. [PASS] AES-GCM 正確可解／錯誤被拒
+   實際：往返正確且錯密碼被拒
+== DOCX 底層 ==
+57. [PASS] CRC32 標準向量
+   實際：0xCBF43926
+58. [PASS] ZIP 標頭與 EOCD
+   實際：entries=2 bytes=207
+59. [PASS] base64 往返
+   實際：0,1,2,250,255,128
+60. [PASS] 重點色映射
+   實際：yellow/green/red
+61. [PASS] rgb 轉 hex
+   實際：3D5EF0
+== 差異比對 ==
+62. [PASS] 新增與刪除都抓到
+   實際：+文章 / -程式
+63. [PASS] 相同文字無差異
+   實際：eq
+
+總計：通過 63／63　全部通過

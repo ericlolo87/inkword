@@ -26,6 +26,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libfuse2
       - run: npm ci || npm install
+      - name: automated tests
+        run: node tests/run.mjs
       - name: build deb
         run: npx tauri build --bundles deb --verbose
       - name: build appimage

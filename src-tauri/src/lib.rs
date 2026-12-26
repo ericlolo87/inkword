@@ -322,6 +322,16 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .manage(ProcTable::default())
         .invoke_handler(tauri::generate_handler![
+            piper_probe,
+            piper_fetch,
+            piper_say,
+            piper_stop,
+            spell_dicts,
+            spell_load,
+            tts_probe,
+            tts_say,
+            tts_stop,
+            write_b64,
 read_text,
 write_text,
 file_exists,
@@ -351,4 +361,201 @@ read_b64
                 }
             }
         });
+}
+
+#[tauri::command]
+fn write_b64(path: String, data: String) -> Result<(), String> {
+    fn val(c: u8) -> Option<u32> {
+        match c {
+            b'A'..=b'Z' => Some((c - b'A') as u32),
+            b'a'..=b'z' => Some((c - b'a' + 26) as u32),
+            b'0'..=b'9' => Some((c - b'0' + 52) as u32),
+            b'+' => Some(62),
+            b'/' => Some(63),
+            _ => None,
+        }
+    }
+    let mut out: Vec<u8> = Vec::new();
+    let mut buf: u32 = 0;
+    let mut bits: u32 = 0;
+    for &c in data.as_bytes() {
+        if c == b'=' || c == b'\n' || c == b'\r' { continue; }
+        if let Some(v) = val(c) {
+            buf = (buf << 6) | v;
+            bits += 6;
+            if bits >= 8 {
+                bits -= 8;
+                out.push(((buf >> bits) & 0xFF) as u8);
+            }
+        }
+    }
+    if let Some(p) = std::path::Path::new(&path).parent() {
+        let _ = std::fs::create_dir_all(p);
+    }
+    std::fs::write(&path, out).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn tts_probe() -> Result<Vec<String>, String> {
+    let mut v = Vec::new();
+    for b in ["spd-say", "espeak-ng", "espeak"] {
+        if std::process::Command::new(b).arg("--version").output().is_ok() {
+            v.push(b.to_string());
+        }
+    }
+    Ok(v)
+}
+
+#[tauri::command]
+fn tts_say(text: String, rate: Option<i32>, wait: Option<bool>) -> Result<String, String> {
+    let r = rate.unwrap_or(0).clamp(-100, 100);
+    let w = wait.unwrap_or(false);
+    if std::process::Command::new("spd-say").arg("--version").output().is_ok() {
+        let mut c = std::process::Command::new("spd-say");
+        c.arg("-r").arg(r.to_string()).arg(&text);
+        if w { c.status().map_err(|e| e.to_string())?; }
+        else { c.spawn().map_err(|e| e.to_string())?; }
+        return Ok("spd-say".into());
+    }
+    for b in ["espeak-ng", "espeak"] {
+        if std::process::Command::new(b).arg("--version").output().is_ok() {
+            let mut c = std::process::Command::new(b);
+            c.arg("-v").arg("cmn").arg("-s").arg((175 + r).to_string()).arg(&text);
+            if w { c.status().map_err(|e| e.to_string())?; }
+            else { c.spawn().map_err(|e| e.to_string())?; }
+            return Ok(b.into());
+        }
+    }
+    Err("找不到語音引擎：sudo apt install speech-dispatcher espeak-ng".into())
+}
+
+#[tauri::command]
+fn tts_stop() -> Result<(), String> {
+    let _ = std::process::Command::new("spd-say").arg("-C").output();
+    let _ = std::process::Command::new("pkill").arg("-f").arg("espeak").output();
+    Ok(())
+}
+
+#[tauri::command]
+fn spell_dicts() -> Result<Vec<String>, String> {
+    let mut out = Vec::new();
+    for d in ["/usr/share/hunspell", "/usr/share/myspell/dicts", "/usr/share/hunspell-1.7"] {
+        if let Ok(rd) = std::fs::read_dir(d) {
+            for e in rd.flatten() {
+                let p = e.path();
+                if p.extension().map(|x| x == "dic").unwrap_or(false) {
+                    if let Some(s) = p.to_str() { out.push(s.to_string()); }
+                }
+            }
+        }
+    }
+    out.sort();
+    Ok(out)
+}
+
+#[tauri::command]
+fn spell_load(path: String) -> Result<String, String> {
+    let s = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
+    let mut out: Vec<&str> = Vec::new();
+    for (i, line) in s.lines().enumerate() {
+        let t = line.trim();
+        if i == 0 && t.parse::<usize>().is_ok() { continue; }
+        let w = t.split('/').next().unwrap_or("").trim();
+        if !w.is_empty() { out.push(w); }
+    }
+    Ok(out.join("\n"))
+}
+
+fn piper_root() -> std::path::PathBuf {
+    let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
+    std::path::PathBuf::from(home).join(".local/share/inkword/piper")
+}
+fn piper_bin() -> std::path::PathBuf {
+    piper_root().join("piper").join("piper")
+}
+
+#[tauri::command]
+fn piper_probe() -> Result<Vec<String>, String> {
+    let mut out = Vec::new();
+    if piper_bin().exists() { out.push("BIN".to_string()); }
+    if let Ok(rd) = std::fs::read_dir(piper_root().join("voices")) {
+        for e in rd.flatten() {
+            let p = e.path();
+            if p.extension().map(|x| x == "onnx").unwrap_or(false) {
+                if let Some(s) = p.to_str() { out.push(s.to_string()); }
+            }
+        }
+    }
+    Ok(out)
+}
+
+#[tauri::command]
+fn piper_fetch(dry: Option<bool>) -> Result<String, String> {
+    let root = piper_root();
+    if dry.unwrap_or(false) {
+        return Ok(format!("DRY bin={} model={}",
+            piper_bin().to_string_lossy(),
+            root.join("voices").join("zh_CN-huayan-medium.onnx").to_string_lossy()));
+    }
+    std::fs::create_dir_all(root.join("voices")).map_err(|e| e.to_string())?;
+    let tar = root.join("piper.tar.gz");
+    let url = "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz";
+    let st = std::process::Command::new("curl")
+        .arg("-fL").arg("--retry").arg("3").arg("-o").arg(&tar).arg(url)
+        .status().map_err(|e| e.to_string())?;
+    if !st.success() { return Err("下載 Piper 失敗（檢查網路）".into()); }
+    let st = std::process::Command::new("tar")
+        .arg("-xzf").arg(&tar).arg("-C").arg(&root)
+        .status().map_err(|e| e.to_string())?;
+    if !st.success() { return Err("解壓 Piper 失敗".into()); }
+    let base = "https://huggingface.co/rhasspy/piper-voices/resolve/main/zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx";
+    for suf in ["", ".json"] {
+        let u = format!("{}{}", base, suf);
+        let dest = root.join("voices").join(format!("zh_CN-huayan-medium.onnx{}", suf));
+        let st = std::process::Command::new("curl")
+            .arg("-fL").arg("--retry").arg("3").arg("-o").arg(&dest).arg(&u)
+            .status().map_err(|e| e.to_string())?;
+        if !st.success() { return Err("下載中文語音模型失敗".into()); }
+    }
+    Ok("Piper ＋ 中文語音模型安裝完成".into())
+}
+
+#[tauri::command]
+fn piper_say(text: String, model: Option<String>, length: Option<f64>, wait: Option<bool>) -> Result<String, String> {
+    let bin = piper_bin();
+    if !bin.exists() { return Err("尚未安裝 Piper".into()); }
+    let m = model.unwrap_or_else(|| {
+        piper_root().join("voices").join("zh_CN-huayan-medium.onnx").to_string_lossy().to_string()
+    });
+    let wav = std::env::temp_dir().join("inkword-piper.wav");
+    let mut c = std::process::Command::new(&bin);
+    c.arg("--model").arg(&m).arg("--output_file").arg(&wav);
+    if let Some(l) = length { c.arg("--length_scale").arg(format!("{:.2}", l.clamp(0.4, 2.5))); }
+    let mut child = c.stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn().map_err(|e| e.to_string())?;
+    {
+        use std::io::Write;
+        if let Some(si) = child.stdin.as_mut() { let _ = si.write_all(text.as_bytes()); }
+    }
+    let _ = child.wait();
+    let players = [["paplay", ""], ["aplay", "-q"], ["ffplay", "-nodisp -autoexit -loglevel quiet"]];
+    for pair in players {
+        let mut pc = std::process::Command::new(pair[0]);
+        for a in pair[1].split_whitespace() { pc.arg(a); }
+        pc.arg(&wav);
+        if wait.unwrap_or(false) {
+            if pc.status().is_ok() { return Ok(pair[0].into()); }
+        } else if pc.spawn().is_ok() { return Ok(pair[0].into()); }
+    }
+    Err("找不到播放器：sudo apt install pulseaudio-utils".into())
+}
+
+#[tauri::command]
+fn piper_stop() -> Result<(), String> {
+    for n in ["piper", "paplay", "aplay", "ffplay"] {
+        let _ = std::process::Command::new("pkill").arg("-f").arg(n).output();
+    }
+    Ok(())
 }

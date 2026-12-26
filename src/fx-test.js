@@ -21,8 +21,19 @@ W.setTab("t7");
 setV("mk-kind",kind);setV("mk-a",a);setV("mk-b",b);
 if(o){if(o.mode)setV("mk-divmode",o.mode);
 if(o.dec!=null)setV("mk-dec",String(o.dec));}
+var before=new Set($$(".mth",W.ed()));
+var ed=W.ed(),wm=ed.querySelector(".iw-wm");
+var np=document.createElement("p");np.innerHTML="<br>";
+if(wm)ed.insertBefore(np,wm);else ed.appendChild(np);
+ed.focus();
+var sel=getSelection(),r=document.createRange();
+r.setStart(np,0);r.collapse(true);
+sel.removeAllRanges();sel.addRange(r);
+if(W.setRange)W.setRange(r);
 var btn=$("#mk-ins");if(btn)btn.click();
-var el=lastMth();
+var el=null;
+$$(".mth",W.ed()).forEach(function(m){if(!before.has(m))el=m;});
+if(!el)el=lastMth();
 return el?el.textContent.replace(/\s+/g," ").trim():"（沒有插入）";}
 function closeModals(){$$(".mo.on").forEach(function(m){m.classList.remove("on");});}
 var PANEL_CHECK={n:"每個分頁面板都有內容",e:"所有面板至少含一個控制項",f:function(){

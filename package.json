@@ -8,7 +8,10 @@
     "build": "tauri build",
     "build:deb": "tauri build --bundles deb",
     "build:appimage": "tauri build --bundles appimage",
-    "build:linux": "tauri build --bundles deb,appimage"
+    "build:linux": "tauri build --bundles deb,appimage",
+    "test": "node tests/run.mjs",
+    "app": "./build-app.sh && ./run.sh",
+    "verify": "./verify-app.sh"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"

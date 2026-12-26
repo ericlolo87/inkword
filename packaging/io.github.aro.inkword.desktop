@@ -10,5 +10,5 @@ Icon=io.github.aro.inkword
 Terminal=false
 Categories=Office;WordProcessor;
 StartupWMClass=InkWord
-MimeType=text/html;text/plain;text/markdown;
+MimeType=application/x-inkword;text/html;text/plain;text/markdown;
 Keywords=word;editor;math;ink;

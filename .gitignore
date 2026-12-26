@@ -1,5 +1,10 @@
 node_modules/
 src-tauri/target/
-dist/
+dist-dl/
+build-dir/
+.flatpak-builder/
+.flatpak-builder*/
+flatpak-build/
 *.log
-.DS_Store
+tests/report.txt
+.need_rebuild

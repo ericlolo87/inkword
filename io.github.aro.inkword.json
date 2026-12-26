@@ -1,0 +1,59 @@
+{
+  "app-id": "io.github.aro.inkword",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "51",
+  "sdk": "org.gnome.Sdk",
+  "command": "inkword",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=home",
+    "--talk-name=org.freedesktop.portal.Desktop"
+  ],
+  "build-options": {
+    "env": {
+      "CARGO_HOME": "/run/build/inkword/cargo",
+      "PATH": "/app/rust-toolchain/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    }
+  },
+  "cleanup": [
+    "/rust-toolchain"
+  ],
+  "modules": [
+    {
+      "name": "rust",
+      "buildsystem": "simple",
+      "build-commands": [
+        "./install.sh --prefix=/app/rust-toolchain --disable-ldconfig --without=rust-docs"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "cf0d1dc00dbccc0bc63ec0bdb3da8bafe3e969cb3fbfa36dc5e6205467a50fea"
+        }
+      ]
+    },
+    {
+      "name": "inkword",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo --offline build --release --manifest-path src-tauri/Cargo.toml",
+        "install -Dm755 src-tauri/target/release/inkword /app/bin/inkword",
+        "install -Dm644 packaging/io.github.aro.inkword.desktop /app/share/applications/io.github.aro.inkword.desktop",
+        "install -Dm644 packaging/io.github.aro.inkword.metainfo.xml /app/share/metainfo/io.github.aro.inkword.metainfo.xml",
+        "install -Dm644 src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/io.github.aro.inkword.png",
+        "install -Dm644 src-tauri/icons/32x32.png /app/share/icons/hicolor/32x32/apps/io.github.aro.inkword.png"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "."
+        },
+        "packaging/generated-sources.json"
+      ]
+    }
+  ]
+}
