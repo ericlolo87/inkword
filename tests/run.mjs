@@ -234,6 +234,54 @@ t('相同文字無差異', () => {
   const d = DF.diff('一樣', '一樣');
   return { ok: d.every(x => x.k === 'eq'), got: d.map(x => x.k).join(',') };
 });
+suite('拼寫檢查');
+const SP = build(slice('src/fx-spell.js', 'var ZH=', 'async function load('),
+  ['DICT','USER'],
+  [new Set(['run','cat','misspelled','sentence','hello']), new Set(['inkword'])],
+  'ZH,bases,known,suggest');
+t('詞形還原 running → run', () => {
+  const b = SP.bases('running');
+  return { ok: b.includes('run'), got: b.join(',') };
+});
+t('複數／進行式／使用者字典都判為已知', () => {
+  const a = SP.known('cats'), b = SP.known('running'), c = SP.known('inkword');
+  return { ok: a && b && c, got: [a,b,c].join('/') };
+});
+t('拼錯字給出正確建議', () => {
+  const g = SP.suggest('mispelled');
+  return { ok: g.includes('misspelled'), got: g.join(',') };
+});
+t('中文錯字表對應正確', () => {
+  const a = SP.ZH['因該'], b = SP.ZH['迫不急待'];
+  return { ok: a === '應該' && b === '迫不及待', got: a + '/' + b };
+});
+suite('臉部比對');
+const FC = build(slice('src/fx-face.js', 'function cos(', 'function grab('), [], [], 'cos');
+t('相同向量相似度 1', () => {
+  const v = FC.cos([0.6,0.8],[0.6,0.8]);
+  return { ok: Math.abs(v-1) < 1e-9, got: v.toFixed(6) };
+});
+t('正交向量相似度 0', () => {
+  const v = FC.cos([1,0],[0,1]);
+  return { ok: Math.abs(v) < 1e-9, got: v.toFixed(6) };
+});
+t('缺資料回 0 不拋例外', () => {
+  const v = FC.cos(null,[1]);
+  return { ok: v === 0, got: String(v) };
+});
+suite('新功能接線');
+t('三支新模組都已接線', () => {
+  const h = read('src/index.html');
+  const need = ['fx-spell.js','fx-piper.js','fx-probe.js'];
+  const miss = need.filter(n => !h.includes('src="' + n + '"'));
+  return { ok: !miss.length, got: miss.join(',') || '3/3' };
+});
+t('新功能樣式存在', () => {
+  const s2 = read('src/app.css');
+  const need = ['#sp-list','#fc-video','.readnow','#tk-list','.thumbs[data-dock="top"]'];
+  const miss = need.filter(n => !s2.includes(n));
+  return { ok: !miss.length, got: miss.join(' ') || need.length + '/' + need.length };
+});
 const pass = R.filter(r => r.ok).length;
 const lines = ['InkWord 自動測試報告　' + new Date().toLocaleString('zh-TW'), ''];
 let cur = '';

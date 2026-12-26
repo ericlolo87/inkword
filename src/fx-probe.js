@@ -26,7 +26,7 @@ return '<div class="trow2"><span class="mk '+(r.ok?"ok":"no")+'">'+(r.ok?"✓":"
 '</span><span class="tx"><b>'+r.n+"</b><small>"+r.note+"</small></span></div>";}).join("");}
 var bad=res.filter(function(r){return !r.ok;}).length;
 if(chip)chip.textContent=(res.length-bad)+"/"+res.length+" 可用";
-W.toast(bad?("有 "+bad+" 個命令不存在"):"全部原生命令可用",bad?"warn":"ok");};
+if(bad)W.toast("有 "+bad+" 個原生命令不存在，看驗收分頁結果","warn");};
 var p=$("#pn-t11");
 if(p&&!$("#np-out")){
 p.insertAdjacentHTML("beforeend",'<div class="sep"></div><div class="g2w"><div class="gr">'+
@@ -35,5 +35,6 @@ p.insertAdjacentHTML("beforeend",'<div class="sep"></div><div class="g2w"><div c
 '<span class="lb">真實呼叫 14 個命令</span></div><div class="sep"></div>'+
 '<div class="g2w"><div class="gr"><div id="np-out" style="min-width:340px;max-height:240px;overflow-y:auto"></div></div>'+
 '<span class="lb">結果</span></div>');}
-W.KY.push(["原生命令探測（判斷命令真的在不在）","驗收 → 原生命令探測"]);
+setTimeout(function(){try{C.nprobe();}catch(e){}},1600);
+W.KY.push(["原生命令探測（啟動後自動跑一次）","驗收 → 原生命令探測"]);
 })();

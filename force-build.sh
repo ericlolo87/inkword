@@ -30,5 +30,7 @@ for n in need:
     ok=n.encode() in d
     print(('OK   ' if ok else '--   ')+n)
     if not ok: bad.append(n)
-print('缺少：',bad or '無，13/13 全部編進去')
+print('明文未出現：',bad or '無')
+print('注意：rustc 會把字串 match 最佳化，命令名不一定以明文存在。')
+print('存在判定請用 App 內：驗收 → 原生命令探測（真實呼叫 14 個命令）。')
 PY
