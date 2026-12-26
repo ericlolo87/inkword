@@ -2,7 +2,7 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 mkdir -p dist-dl
-gh release download v1.0.0 -D dist-dl -p '*.deb' -p '*.AppImage' --clobber
+gh release download v1.1.0 -D dist-dl -p '*.deb' -p '*.AppImage' --clobber
 ls -lh dist-dl
 if ls dist-dl/*.deb >/dev/null 2>&1; then
   sudo apt install -y ./dist-dl/*.deb

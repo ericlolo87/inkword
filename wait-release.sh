@@ -9,7 +9,7 @@ for i in $(seq 1 60); do
   case "$S" in
     completed*success*)
       echo "== BUILD OK =="
-      gh release view v1.0.0 --json assets -q '.assets[].name'
+      gh release view v1.1.0 --json assets -q '.assets[].name'
       echo "下一步：./install-release.sh 下載並實機安裝"
       exit 0;;
     completed*)

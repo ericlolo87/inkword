@@ -1,6 +1,6 @@
 [package]
 name = "inkword"
-version = "1.0.0"
+version = "1.1.0"
 description = "InkWord — 阿羅印記"
 authors = ["阿羅"]
 edition = "2021"
