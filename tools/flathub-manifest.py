@@ -30,7 +30,7 @@ import tomlkit
 d=tomlkit.parse(urllib.request.urlopen("https://static.rust-lang.org/dist/channel-rust-stable.toml").read().decode())
 t=d["pkg"]["rust"]["target"]["x86_64-unknown-linux-gnu"]
 print("standalone rust:",d["pkg"]["rust"]["version"])
-rust={"name":"rust","buildsystem":"simple",
+rust={"name":"rust","buildsystem":"simple","build-options":{"strip":False,"no-debuginfo":True},
  "build-commands":["./install.sh --prefix=/app/rust-toolchain --disable-ldconfig --without=rust-docs"],
  "sources":[{"type":"archive","url":t["xz_url"],"sha256":t["xz_hash"]}]}
 app={"name":"inkword","buildsystem":"simple","build-commands":[
