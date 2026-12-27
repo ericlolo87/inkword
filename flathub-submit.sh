@@ -59,5 +59,5 @@ RM
 ls -lh flathub-pr
 if [ "$BUILD" = 1 ]; then
   echo "== 本機 Flatpak 建置 =="
-  flatpak-builder --user --install --force-clean --install-deps-from=flathub build-dir io.github.aro.inkword.json 2>&1 | tail -30
+  flatpak-builder --user --install --force-clean --install-deps-from=flathub build-dir io.github.aro.inkword.json 2>&1 | tee /tmp/flathub.log
 fi
