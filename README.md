@@ -22,6 +22,16 @@ Linux（deb / AppImage）與 Windows 10/11 三平台，同一份程式碼。
 
     curl -fsSL https://raw.githubusercontent.com/ericlolo87/inkword/main/install.sh | bash -s -- --appimage
 
+
+## Flatpak 單檔（任何發行版）
+
+到 Releases 下載 InkWord_1.1.0.flatpak，然後：
+
+    flatpak install --user InkWord_1.1.0.flatpak
+    flatpak run io.github.aro.inkword
+
+沙箱執行、桌面整合完整；Flathub 上架審核中。
+
 ## 手動下載
 
 到 [Releases](https://github.com/ericlolo87/inkword/releases/latest) 取得：

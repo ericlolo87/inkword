@@ -1,0 +1,14 @@
+== 第 1 次建置 15:38:36 ==
+== 建置成功，驗證啟動 ==
+InkWord	io.github.aro.inkword	1.1.0	master	inkword-origin
+啟動正常
+== 完成 ==
+送審檔在 flathub-pr/，步驟見 flathub-pr/README.md
+== 第 1 次建置 17:37:38 ==
+== 建置成功，驗證啟動 ==
+InkWord	io.github.aro.inkword	1.1.0	master	inkword-origin
+啟動正常
+== 完成 ==
+送審檔在 flathub-pr/，步驟見 flathub-pr/README.md
+
+== 已於 15:38 建置成功並通過啟動驗證；17:37 為重複執行，已停止 ==
