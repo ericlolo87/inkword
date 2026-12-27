@@ -1,0 +1,61 @@
+{
+  "app-id": "io.github.aro.inkword",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "51",
+  "sdk": "org.gnome.Sdk",
+  "command": "inkword",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=home",
+    "--talk-name=org.freedesktop.portal.Desktop"
+  ],
+  "build-options": {
+    "env": {
+      "CARGO_HOME": "/run/build/inkword/cargo",
+      "PATH": "/app/rust-toolchain/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    }
+  },
+  "cleanup": [
+    "/rust-toolchain"
+  ],
+  "modules": [
+    {
+      "name": "rust",
+      "buildsystem": "simple",
+      "build-commands": [
+        "./install.sh --prefix=/app/rust-toolchain --disable-ldconfig --without=rust-docs"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://static.rust-lang.org/dist/2026-12-24/rust-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "1ca5a637c974ee38f38baf6d2bc697d87dc9c221579982d00b44a179f67a8858"
+        }
+      ]
+    },
+    {
+      "name": "inkword",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo --offline build --release --manifest-path src-tauri/Cargo.toml",
+        "install -Dm755 src-tauri/target/release/inkword /app/bin/inkword",
+        "install -Dm644 packaging/io.github.aro.inkword.desktop /app/share/applications/io.github.aro.inkword.desktop",
+        "install -Dm644 packaging/io.github.aro.inkword.metainfo.xml /app/share/metainfo/io.github.aro.inkword.metainfo.xml",
+        "install -Dm644 src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/io.github.aro.inkword.png",
+        "install -Dm644 src-tauri/icons/32x32.png /app/share/icons/hicolor/32x32/apps/io.github.aro.inkword.png"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/ericlolo87/inkword.git",
+          "tag": "v1.1.0",
+          "commit": "7a18ac34ceef7d8c22dac35247afc9ffe6ec0f4b"
+        },
+        "generated-sources.json"
+      ]
+    }
+  ]
+}

@@ -40,7 +40,7 @@ app={"name":"inkword","buildsystem":"simple","build-commands":[
  "install -Dm644 packaging/io.github.aro.inkword.metainfo.xml /app/share/metainfo/io.github.aro.inkword.metainfo.xml",
  "install -Dm644 src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/io.github.aro.inkword.png",
  "install -Dm644 src-tauri/icons/32x32.png /app/share/icons/hicolor/32x32/apps/io.github.aro.inkword.png"],
- "sources":[{"type":"dir","path":"."},"packaging/generated-sources.json"]}
+ "sources":[{"type":"dir","path":".","skip":["node_modules","src-tauri/target","dist-dl","build-dir",".flatpak-builder",".git","tests/report.txt"]},"packaging/generated-sources.json"]}
 m={"app-id":"io.github.aro.inkword","runtime":"org.gnome.Platform","runtime-version":chosen,
  "sdk":"org.gnome.Sdk","command":"inkword",
  "finish-args":["--share=ipc","--socket=fallback-x11","--socket=wayland","--device=dri",
