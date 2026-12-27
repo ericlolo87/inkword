@@ -10,7 +10,9 @@
 - 已修正 Rust 工具鏈被 strip 壞掉的問題（strip=False, no-debuginfo=True）
 
 ## 回來第一步
-    ./flathub-submit.sh --build
+    ./flathub-auto.sh --bg
+
+（背景跑、失敗會自動修正重試、成功自動驗證；進度 tail -f /tmp/flathub.log，結果 cat flathub-pr/BUILD-RESULT.txt）
 
 現在是即時輸出，會看到下載與編譯進度（約 5–10 分鐘，有快取會更快）。
 成功後：
