@@ -16,6 +16,7 @@
 | InkSlide+PPTX | 6h | 1/9 |
 | ink 瀏覽器 | 8h | 1/14 |
 | Android | 12h | 1/21 |
+| ink 版 Ubuntu（L1+L2） | 15–23h | 1/24–1/28 |
 
 ## 手機開發（小小容器 / Codespaces）
 - 容器內：code-server + node + git，改碼/測試/push
