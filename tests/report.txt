@@ -1,4 +1,4 @@
-InkWord 自動測試報告　2026/12/27 上午12:48:37
+InkWord 自動測試報告　2026/12/28 下午7:02:19
 
 == 語法與結構 ==
 1. [PASS] src/app.js 語法正確
@@ -69,93 +69,95 @@ InkWord 自動測試報告　2026/12/27 上午12:48:37
    實際：parsed
 34. [PASS] src/fx-ui-fix.js 語法正確
    實際：parsed
-35. [PASS] index.html 腳本都存在
-   實際：34 支
-36. [PASS] IIFE 收尾正確
+35. [PASS] src/fx-winfix.js 語法正確
+   實際：parsed
+36. [PASS] index.html 腳本都存在
+   實際：35 支
+37. [PASS] IIFE 收尾正確
    實際：全部以 })(); 收尾
-37. [PASS] 載入順序正確
+38. [PASS] 載入順序正確
    實際：track<sys, thumbs<fix5
 == 設定與原生層 ==
-38. [PASS] tauri.conf 設定正確
+39. [PASS] tauri.conf 設定正確
    實際：io.github.aro.inkword / Productivity / inkword
-39. [PASS] CSP 允許 blob 與 data
+40. [PASS] CSP 允許 blob 與 data
    實際："default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'uns
-40. [PASS] 原生命令齊全且註冊
+41. [PASS] 原生命令齊全且註冊
    實際：13/13
-41. [PASS] 三處版本一致
-   實際：1.0.0 / 1.0.0 / 1.0.0
+42. [PASS] 三處版本一致
+   實際：1.1.0 / 1.1.0 / 1.1.0
 == 樣式與資產 ==
-42. [PASS] CSS 關鍵規則
+43. [PASS] CSS 關鍵規則
    實際：8/8
-43. [PASS] 上架檔案齊全無佔位
+44. [PASS] 上架檔案齊全無佔位
    實際：齊全
-44. [PASS] metainfo 三張截圖
+45. [PASS] metainfo 三張截圖
    實際：4 張
-45. [PASS] 圖示為真實圖像
+46. [PASS] 圖示為真實圖像
    實際：33652 bytes
-46. [PASS] CI 建置雙平台
+47. [PASS] CI 建置雙平台
    實際：linux+windows+release
 == 數學渲染 ==
-47. [PASS] 直式乘法 24×13 部分積
+48. [PASS] 直式乘法 24×13 部分積
    實際：24 | 13 | 72 | 240 | 312 | 312
-48. [PASS] 直式除法 156÷12 整除
+49. [PASS] 直式除法 156÷12 整除
    實際：商 13　整除
-49. [PASS] 直式除法 157÷12 餘 1
+50. [PASS] 直式除法 157÷12 餘 1
    實際：商 13　餘 1
-50. [PASS] 直式除法 1÷8 小數 3 位
+51. [PASS] 直式除法 1÷8 小數 3 位
    實際：商 0.125（小數 3 位）
-51. [PASS] SVG 有明確 em 寬高
+52. [PASS] SVG 有明確 em 寬高
    實際：1.364em x 5.146em
 == 解方程式 ==
-52. [PASS] 2x+5=13 → 4
+53. [PASS] 2x+5=13 → 4
    實際：4
-53. [PASS] -x+5=3 → 2
+54. [PASS] -x+5=3 → 2
    實際：2
-54. [PASS] x^2-5x+6=0 → 2,3
+55. [PASS] x^2-5x+6=0 → 2,3
    實際：2,3
-55. [PASS] x^2+1=0 無實根
+56. [PASS] x^2+1=0 無實根
    實際：無實數解
 == INK 容器與加密 ==
-56. [PASS] .inkw 打包解回
+57. [PASS] .inkw 打包解回
    實際：INK1:doc:1:H4s len=87
-57. [PASS] AES-GCM 正確可解／錯誤被拒
+58. [PASS] AES-GCM 正確可解／錯誤被拒
    實際：往返正確且錯密碼被拒
 == DOCX 底層 ==
-58. [PASS] CRC32 標準向量
+59. [PASS] CRC32 標準向量
    實際：0xCBF43926
-59. [PASS] ZIP 標頭與 EOCD
+60. [PASS] ZIP 標頭與 EOCD
    實際：entries=2 bytes=207
-60. [PASS] base64 往返
+61. [PASS] base64 往返
    實際：0,1,2,250,255,128
-61. [PASS] 重點色映射
+62. [PASS] 重點色映射
    實際：yellow/green/red
-62. [PASS] rgb 轉 hex
+63. [PASS] rgb 轉 hex
    實際：3D5EF0
 == 差異比對 ==
-63. [PASS] 新增與刪除都抓到
+64. [PASS] 新增與刪除都抓到
    實際：+文章 / -程式
-64. [PASS] 相同文字無差異
+65. [PASS] 相同文字無差異
    實際：eq
 == 拼寫檢查 ==
-65. [PASS] 詞形還原 running → run
+66. [PASS] 詞形還原 running → run
    實際：runn,runne,run
-66. [PASS] 複數／進行式／使用者字典都判為已知
+67. [PASS] 複數／進行式／使用者字典都判為已知
    實際：true/true/true
-67. [PASS] 拼錯字給出正確建議
+68. [PASS] 拼錯字給出正確建議
    實際：misspelled
-68. [PASS] 中文錯字表對應正確
+69. [PASS] 中文錯字表對應正確
    實際：應該/迫不及待
 == 臉部比對 ==
-69. [PASS] 相同向量相似度 1
+70. [PASS] 相同向量相似度 1
    實際：1.000000
-70. [PASS] 正交向量相似度 0
+71. [PASS] 正交向量相似度 0
    實際：0.000000
-71. [PASS] 缺資料回 0 不拋例外
+72. [PASS] 缺資料回 0 不拋例外
    實際：0
 == 新功能接線 ==
-72. [PASS] 三支新模組都已接線
+73. [PASS] 三支新模組都已接線
    實際：3/3
-73. [PASS] 新功能樣式存在
+74. [PASS] 新功能樣式存在
    實際：5/5
 
-總計：通過 73／73　全部通過
+總計：通過 74／74　全部通過

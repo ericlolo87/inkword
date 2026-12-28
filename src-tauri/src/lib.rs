@@ -42,14 +42,11 @@ struct ModuleInfo {
     enabled: bool,
 }
 
-fn modules_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let base = app
-        .path()
-        .app_data_dir()
-        .map_err(|e| format!("無法取得 app data 目錄: {e}"))?;
-    let dir = base.join("modules");
-    std::fs::create_dir_all(&dir).map_err(|e| format!("無法建立模組目錄: {e}"))?;
-    Ok(dir)
+fn modules_dir(app: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
+    use tauri::Manager;
+    let d = app.path().app_data_dir().map_err(|e| e.to_string())?.join("modules");
+    std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
+    Ok(d)
 }
 
 fn disabled_flag(app: &tauri::AppHandle) -> PathBuf {
@@ -467,8 +464,9 @@ fn spell_load(path: String) -> Result<String, String> {
 }
 
 fn piper_root() -> std::path::PathBuf {
-    let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-    std::path::PathBuf::from(home).join(".local/share/inkword/piper")
+    if let Ok(h) = std::env::var("HOME") { return std::path::PathBuf::from(h).join(".local/share/inkword/piper"); }
+    if let Ok(u) = std::env::var("USERPROFILE") { return std::path::PathBuf::from(u).join("AppData").join("Local").join("inkword").join("piper"); }
+    std::env::temp_dir().join("inkword-piper")
 }
 fn piper_bin() -> std::path::PathBuf {
     piper_root().join("piper").join("piper")

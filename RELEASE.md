@@ -1,4 +1,4 @@
-# InkWord 1.1.0
+# InkWord 1.1.1
 
 離線原生的中文文書處理器。不連線、不訂閱、不追蹤，檔案留在你自己的電腦。
 
@@ -6,16 +6,16 @@
 
 Linux（Debian / Ubuntu / Zorin）
 
-    sudo apt install ./InkWord_1.1.0_amd64.deb
+    sudo apt install ./InkWord_1.1.1_amd64.deb
 
 Linux 免安裝（AppImage）
 
-    chmod +x InkWord_1.1.0_amd64.AppImage
-    ./InkWord_1.1.0_amd64.AppImage
+    chmod +x InkWord_1.1.1_amd64.AppImage
+    ./InkWord_1.1.1_amd64.AppImage
 
 Windows 10 / 11
 
-    雙擊 InkWord_1.1.0_x64-setup.exe（WebView2 會自動補齊）
+    雙擊 InkWord_1.1.1_x64-setup.exe（WebView2 會自動補齊）
 
 ## 這一版新增
 

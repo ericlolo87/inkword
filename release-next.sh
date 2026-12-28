@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 cd "$(dirname "$0")"
-V=1.1.0
+V=1.1.1
 echo "== 1/6 自動測試 =="
 npm test >/tmp/iwtest.log 2>&1 || { tail -25 /tmp/iwtest.log; echo "測試沒過，先修"; exit 1; }
 tail -2 /tmp/iwtest.log
