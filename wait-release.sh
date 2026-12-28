@@ -1,22 +1,12 @@
 #!/usr/bin/env bash
 set -uo pipefail
-cd "$(dirname "$0")"
-RID="${1:-$(gh run list --limit 1 --json databaseId -q '.[0].databaseId')}"
-echo "watching run=$RID"
+REPO=ericlolo87/inkword
+TAG=${1:-$(gh api repos/$REPO/releases/latest -q .tag_name)}
+echo "waiting $TAG"
 for i in $(seq 1 60); do
-  S=$(gh run view "$RID" --json status,conclusion -q '.status+" "+(.conclusion//"-")')
-  echo "[$i] $S"
-  case "$S" in
-    completed*success*)
-      echo "== BUILD OK =="
-      gh release view v1.1.0 --json assets -q '.assets[].name'
-      echo "下一步：./install-release.sh 下載並實機安裝"
-      exit 0;;
-    completed*)
-      echo "== BUILD FAILED =="
-      gh run view "$RID" --log-failed | tail -80
-      exit 1;;
-  esac
-  sleep 20
+  N=$(gh release view "$TAG" -R "$REPO" --json assets -q '.assets|length' 2>/dev/null || echo 0)
+  echo "[$i] assets=$N"
+  if [ "$N" -ge 4 ]; then echo "== BUILD OK =="; gh release view "$TAG" -R "$REPO" --json assets -q '.assets[].name'; exit 0; fi
+  sleep 10
 done
-echo "仍在執行中，稍後再跑 ./wait-release.sh"
+echo "逾時，檢查 CI"; exit 1

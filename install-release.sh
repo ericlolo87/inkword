@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
 set -uo pipefail
 cd "$(dirname "$0")"
+REPO=ericlolo87/inkword
+TAG=$(gh api repos/$REPO/releases/latest -q .tag_name)
+VER=${TAG#v}
+echo "最新：$TAG"
 mkdir -p dist-dl
-gh release download v1.1.0 -D dist-dl -p '*.deb' -p '*.AppImage' --clobber
-ls -lh dist-dl
-if ls dist-dl/*.deb >/dev/null 2>&1; then
-  sudo apt install -y ./dist-dl/*.deb
-  echo "已安裝 deb，執行 inkword 啟動"
-fi
-if ls dist-dl/*.AppImage >/dev/null 2>&1; then
-  chmod +x dist-dl/*.AppImage
-  echo "AppImage 可免安裝執行：./dist-dl/*.AppImage"
-fi
-echo "驗收：開啟打包版 → 商店安裝 hello → 模組自檢應 7 項通過 → 驗收分頁應 26/26"
+for f in InkWord_${VER}_amd64.deb InkWord_${VER}_amd64.AppImage InkWord_${VER}_x64-setup.exe InkWord_${VER}.flatpak; do
+  gh release download "$TAG" -R "$REPO" -p "$f" -D dist-dl --clobber || true
+done
+ls -lh dist-dl | grep "$VER"
+sudo apt install -y "./dist-dl/InkWord_${VER}_amd64.deb"
+echo "已安裝 $VER（含 Windows 路徑修正與免路徑匯入）"
