@@ -497,7 +497,7 @@ fn piper_fetch(dry: Option<bool>) -> Result<String, String> {
     }
     std::fs::create_dir_all(root.join("voices")).map_err(|e| e.to_string())?;
     let tar = root.join("piper.tar.gz");
-    let url = "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz";
+    let url = "https://mirror.ghproxy.com/https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz";
     let st = std::process::Command::new("curl")
         .arg("-fL").arg("--retry").arg("3").arg("-o").arg(&tar).arg(url)
         .status().map_err(|e| e.to_string())?;
