@@ -319,6 +319,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .manage(ProcTable::default())
         .invoke_handler(tauri::generate_handler![
+            download_url,
             download_path,
             open_url,
             piper_probe,
@@ -570,4 +571,8 @@ fn piper_stop() -> Result<(), String> {
     #[cfg(target_os = "linux")] let _ = std::process::Command::new("xdg-open").arg(&url).spawn();
     #[cfg(target_os = "windows")] let _ = std::process::Command::new("cmd").args(["/C", "start", "", &url]).spawn();
     Ok(())
+}
+#[tauri::command] fn download_url(url:String,path:String)->Result<(),String>{
+  let st=std::process::Command::new("curl").args(["-fsSL","-o",&path,&url]).status().map_err(|e|e.to_string())?;
+  if st.success(){Ok(())}else{Err("download failed".into())}
 }

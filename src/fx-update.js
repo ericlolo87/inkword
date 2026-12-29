@@ -36,9 +36,8 @@ async function show(tag,j,cur){
     if(!a){toast('無此平台安裝檔');return;}
     toast('下載中…');
     try{
-      var buf=await (await fetch(a.browser_download_url)).arrayBuffer();
       var p=await iv('download_path',{name:a.name});
-      await iv('write_b64',{path:p,data:b64(new Uint8Array(buf))});
+      await iv('download_url',{url:a.browser_download_url,path:p});
       toast('已下载到 Downloads，雙擊安裝');
       iv('open_url',{url:p});
     }catch(e){toast('下載失敗：'+e);}
