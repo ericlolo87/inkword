@@ -22,5 +22,8 @@
     "type": "git",
     "url": "https://github.com/ericlolo87/inkword.git"
   },
-  "homepage": "https://github.com/ericlolo87/inkword"
+  "homepage": "https://github.com/ericlolo87/inkword",
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  }
 }
